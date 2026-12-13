@@ -39,6 +39,5 @@ function triage(text, S) {
   if (CASE.extra) CASE.extra(a, F, S);
   S.push({ a, top: Object.keys(P).sort((x, y) => P[y] - P[x])[0] });
   const r = Engine.run(F), d = CASE.decide(F, a, r, P, S);
-  S[S.length - 1].compromised = (F.account_compromise || 0) >= .5;   // remembered for later log lines (temporal reasoning)
   return { a, P, F, r, d };
 }
